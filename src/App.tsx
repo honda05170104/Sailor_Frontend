@@ -9,6 +9,7 @@ import CompleteProfilePage from './pages/member/CompleteProfilePage'
 import ComingSoonPage from './pages/member/ComingSoonPage'
 import CouponsPage from './pages/member/CouponsPage'
 import HomePage from './pages/member/HomePage'
+import PetsPage from './pages/member/PetsPage'
 import LoginPage from './pages/member/LoginPage'
 import TransactionsPage from './pages/member/TransactionsPage'
 import StoreInfoPage from './pages/official/StoreInfoPage'
@@ -56,6 +57,7 @@ export default function App() {
             <Route path="/profile" element={<Navigate to="/" replace />} />
             <Route path="/transactions" element={<TransactionsPage />} />
             <Route path="/coupons" element={<CouponsPage />} />
+            <Route path="/pets" element={<PetsPage />} />
             <Route
               path="/order-mice"
               element={<ComingSoonPage title="訂購老鼠" />}

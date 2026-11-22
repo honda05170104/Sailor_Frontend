@@ -9,22 +9,17 @@ import {
 } from "../../utils/lineAuth";
 import {
   getCouponsApi,
-  getSpeciesApi,
   getTransactionsApi,
   getUserApi,
   getVipsApi,
   loginWithLineApi,
   logoutApi,
-  updateSpeciesApi,
   updateUserApi,
   type GetCouponsResponse,
-  type GetSpeciesResponse,
   type GetTransactionsResponse,
   type GetUserResponse,
   type GetVipsResponse,
   type LoginWithLineResponse,
-  type UpdateSpeciesPayload,
-  type UpdateSpeciesResponse,
   type UpdateUserPayload,
 } from "../../utils/user";
 
@@ -40,9 +35,7 @@ type UserState = {
   getTransactions: ApiState<GetTransactionsResponse>;
   getVips: ApiState<GetVipsResponse>;
   getCoupons: ApiState<GetCouponsResponse>;
-  getSpecies: ApiState<GetSpeciesResponse>;
   updateProfile: ApiState<GetUserResponse>;
-  updateSpecies: ApiState<UpdateSpeciesResponse>;
   logout: ApiState<null>;
 };
 
@@ -58,9 +51,7 @@ const initialState: UserState = {
   getTransactions: { ...initialApiState },
   getVips: { ...initialApiState },
   getCoupons: { ...initialApiState },
-  getSpecies: { ...initialApiState },
   updateProfile: { ...initialApiState },
-  updateSpecies: { ...initialApiState },
   logout: { ...initialApiState },
 };
 
@@ -168,35 +159,6 @@ export const getCoupons = createAsyncThunk<
   }
 });
 
-export const getSpecies = createAsyncThunk<
-  GetSpeciesResponse,
-  void,
-  { rejectValue: string }
->("user/getSpecies", async (_, { rejectWithValue }) => {
-  try {
-    const data = await getSpeciesApi();
-    return { groups: data?.groups ?? [] };
-  } catch (error) {
-    return rejectWithValue(toRejectMessage(error, "取得物種失敗"));
-  }
-});
-
-export const updateSpecies = createAsyncThunk<
-  UpdateSpeciesResponse,
-  UpdateSpeciesPayload,
-  { rejectValue: string }
->("user/updateSpecies", async (payload, { rejectWithValue }) => {
-  try {
-    const data = await updateSpeciesApi(payload);
-    if (!data?.user) {
-      return rejectWithValue("儲存喜歡的物種失敗");
-    }
-    return data;
-  } catch (error) {
-    return rejectWithValue(toRejectMessage(error, "儲存喜歡的物種失敗"));
-  }
-});
-
 export const logout = createAsyncThunk("user/logout", async () => {
   try {
     await logoutApi();
@@ -299,44 +261,6 @@ const userSlice = createSlice({
         state.getCoupons.error =
           action.payload ?? action.error.message ?? "取得優惠券失敗";
       })
-      .addCase(getSpecies.pending, (state) => {
-        state.getSpecies.loading = true;
-        state.getSpecies.error = null;
-      })
-      .addCase(getSpecies.fulfilled, (state, action) => {
-        state.getSpecies.loading = false;
-        state.getSpecies.data = action.payload;
-      })
-      .addCase(getSpecies.rejected, (state, action) => {
-        state.getSpecies.loading = false;
-        state.getSpecies.data = { groups: [] };
-        state.getSpecies.error =
-          action.payload ?? action.error.message ?? "取得物種失敗";
-      })
-      .addCase(updateSpecies.pending, (state) => {
-        state.updateSpecies.loading = true;
-        state.updateSpecies.error = null;
-      })
-      .addCase(updateSpecies.fulfilled, (state, action) => {
-        state.updateSpecies.loading = false;
-        state.updateSpecies.data = action.payload;
-        state.getUser.data = {
-          ...(state.getUser.data ?? { user: action.payload.user }),
-          user: action.payload.user,
-        };
-        state.getUser.error = null;
-        if (state.lineLogin.data) {
-          state.lineLogin.data = {
-            ...state.lineLogin.data,
-            user: action.payload.user,
-          };
-        }
-      })
-      .addCase(updateSpecies.rejected, (state, action) => {
-        state.updateSpecies.loading = false;
-        state.updateSpecies.error =
-          action.payload ?? action.error.message ?? "儲存喜歡的物種失敗";
-      })
       .addCase(updateProfile.pending, (state) => {
         state.updateProfile.loading = true;
         state.updateProfile.error = null;
@@ -371,9 +295,7 @@ const userSlice = createSlice({
         state.getTransactions = { ...initialApiState };
         state.getVips = { ...initialApiState };
         state.getCoupons = { ...initialApiState };
-        state.getSpecies = { ...initialApiState };
         state.updateProfile = { ...initialApiState };
-        state.updateSpecies = { ...initialApiState };
       })
       .addCase(logout.rejected, (state, action) => {
         state.logout.loading = false;

@@ -10,10 +10,17 @@ type PageLayoutProps = {
   /** Member pages show the bottom nav; official pages stay free of member UI. */
   nav?: boolean
   busy?: boolean
+  action?: ReactNode
   children: ReactNode
 }
 
-export default function PageLayout({ title, nav = false, busy = false, children }: PageLayoutProps) {
+export default function PageLayout({
+  title,
+  nav = false,
+  busy = false,
+  action,
+  children,
+}: PageLayoutProps) {
   const navigate = useNavigate()
 
   return (
@@ -34,6 +41,7 @@ export default function PageLayout({ title, nav = false, busy = false, children 
             </svg>
           </BackBtn>
           <Title>{title}</Title>
+          {action ? <HeaderAction>{action}</HeaderAction> : null}
         </Header>
         {children}
       </PageScroll>
@@ -55,6 +63,11 @@ const Header = styled.header`
 
 const Title = styled(SectionTitle)`
   margin: 0;
+`
+
+const HeaderAction = styled.div`
+  margin-left: auto;
+  flex: none;
 `
 
 const BackBtn = styled.button`

@@ -24,36 +24,31 @@ export type UserTag = {
   slug?: string
 }
 
-export type SpeciesOption = {
+export type Pet = {
   id: string
   name: string
+  species: string
+  birthday: string
+  photoUrl: string
+  isPublic: boolean
+  createdAt?: string
+  updatedAt?: string
 }
 
-export type SpeciesGroup = {
-  id: string
+export type PetFields = {
   name: string
-  options: SpeciesOption[]
+  species: string
+  birthday: string
+  isPublic: boolean
+  photo?: File | null
 }
 
-export type GetSpeciesResponse = {
-  groups: SpeciesGroup[]
+export type GetPetsResponse = {
+  pets: Pet[]
 }
 
-export type InterestedSpecies = {
-  id: string
-  name: string
-  parentId?: string | null
-  parentName?: string
-}
-
-export type UpdateSpeciesPayload = {
-  speciesIds: string[]
-  /** Creates a review request. Not stored on the member. Empty string when blank. */
-  otherSpecies: string
-}
-
-export type UpdateSpeciesResponse = {
-  user: UserProfile
+export type SavePetResponse = {
+  pet: Pet
 }
 
 export type Gender = 'male' | 'female' | 'undisclosed'
@@ -100,9 +95,7 @@ export type UserProfile = {
   totalSpend?: number
   couponCount?: number
   tags?: UserTag[]
-  interestedSpecies?: InterestedSpecies[]
-  /** True once the species form is submitted, even with nothing selected. */
-  speciesFormFilled?: boolean
+  pets?: Pet[]
   profileCompleteness?: {
     isComplete: boolean
     missing: string[]
@@ -274,19 +267,49 @@ export function getCouponsApi() {
   })
 }
 
-export function getSpeciesApi() {
-  return requestJson<GetSpeciesResponse>(`${API_BASE_URL}/api/v1/species`, {
+function petFormData(payload: PetFields, id?: string) {
+  const body = new FormData()
+  if (id) body.set('id', id)
+  body.set('name', payload.name)
+  body.set('species', payload.species)
+  body.set('birthday', payload.birthday)
+  body.set('isPublic', payload.isPublic ? 'true' : 'false')
+  if (payload.photo) body.set('photo', payload.photo)
+  return body
+}
+
+export function getPetsApi() {
+  return requestJson<GetPetsResponse>(getEndpoint('/getPets'), {
     method: 'GET',
-    errorMessage: '取得物種失敗',
+    auth: true,
+    errorMessage: '取得寵物失敗',
   })
 }
 
-export function updateSpeciesApi(payload: UpdateSpeciesPayload) {
-  return requestJson<UpdateSpeciesResponse>(getEndpoint('/updateSpecies'), {
+export function addPetApi(payload: PetFields) {
+  return requestJson<SavePetResponse>(getEndpoint('/addPet'), {
     method: 'POST',
     auth: true,
-    body: JSON.stringify(payload),
-    errorMessage: '儲存喜歡的物種失敗',
+    body: petFormData(payload),
+    errorMessage: '新增寵物失敗',
+  })
+}
+
+export function updatePetApi(id: string, payload: PetFields) {
+  return requestJson<SavePetResponse>(getEndpoint('/updatePet'), {
+    method: 'POST',
+    auth: true,
+    body: petFormData(payload, id),
+    errorMessage: '更新寵物失敗',
+  })
+}
+
+export function deletePetApi(id: string) {
+  return requestJson<{ id: string }>(getEndpoint('/deletePet'), {
+    method: 'POST',
+    auth: true,
+    body: JSON.stringify({ id }),
+    errorMessage: '刪除寵物失敗',
   })
 }
 
