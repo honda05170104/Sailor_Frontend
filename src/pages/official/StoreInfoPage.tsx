@@ -3,7 +3,7 @@ import styled from 'styled-components'
 
 import { Card, EmptyCard, Skeleton } from '../../components/Dashboard'
 import PageLayout from '../../components/PageLayout'
-import { getStoresApi, type Store } from '../../utils/store'
+import { getStoresApi, listedStores, type Store } from '../../utils/store'
 
 function storeQuery(store: Store) {
   return `${store.name} ${store.address}`
@@ -33,7 +33,7 @@ export default function StoreInfoPage() {
     void getStoresApi()
       .then((result) => {
         if (cancelled) return
-        setStores(result?.stores ?? [])
+        setStores(listedStores(result?.stores))
       })
       .catch((err: unknown) => {
         if (cancelled) return
