@@ -22,10 +22,8 @@ export default function HomePage() {
   const [infoOpen, setInfoOpen] = useState<'feed' | 'points' | null>(null)
 
   useEffect(() => {
-    if (!user && !loading && !error) {
-      void dispatch(getUser())
-    }
-  }, [dispatch, error, loading, user])
+    void dispatch(getUser())
+  }, [dispatch])
 
   useEffect(() => {
     if (!infoOpen) return
@@ -38,7 +36,8 @@ export default function HomePage() {
     return () => window.removeEventListener('keydown', onKeyDown)
   }, [infoOpen])
 
-  if (loading || (!user && !error)) {
+  // Only block the first visit; later visits refresh in the background.
+  if (!user && (loading || !error)) {
     return <HomeSkeleton />
   }
 

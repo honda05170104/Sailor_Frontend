@@ -18,7 +18,8 @@ function RequireProfile() {
     }
   }, [dispatch, error, loading, user])
 
-  if (loading || (!user && !error)) {
+  // Gate on first load only; HomePage refreshes user data on each visit.
+  if (!user && (loading || !error)) {
     return <HomeSkeleton />
   }
 
