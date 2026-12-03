@@ -10,13 +10,18 @@ type Announcement = {
 
 const ANNOUNCEMENTS: Announcement[] = [
   {
-    src: '/announcement/announcement-member-launch-black.jpg',
-    alt: '水手會員系統 10/15 正式上線，註冊即享 50 元折價券，舊會員直升黑卡',
-    modal: true,
+    src: '/announcement/announcement-thursday-points-2x.jpg',
+    alt: '每週四點數雙倍送，消費滿 100 元回饋點數，週四加倍',
   },
   {
-    src: '/announcement/89HbwEQEWxZQ.jpg',
-    alt: '2026 寵物用品博覽會台北貓展，11/27–30 南港展覽館2館',
+    src: '/announcement/announcement-black-pet-birthday.jpg',
+    alt: '黑卡會員填寫我的寵物，每年寵物生日送一張優惠券',
+    href: '/pets',
+  },
+  {
+    src: '/announcement/announcement-member-launch-black.jpg',
+    alt: '水手會員系統正式上線，註冊即享 50 元折價券，舊會員直升黑卡',
+    modal: true,
   },
 ]
 

@@ -28,9 +28,10 @@ export type Pet = {
   id: string
   name: string
   species: string
+  speciesNote?: string
   birthday: string
   photoUrl: string
-  isPublic: boolean
+  photoUrls?: string[]
   createdAt?: string
   updatedAt?: string
 }
@@ -38,9 +39,28 @@ export type Pet = {
 export type PetFields = {
   name: string
   species: string
+  speciesNote?: string
   birthday: string
-  isPublic: boolean
-  photo?: File | null
+  /** Existing remote URLs to keep on update. */
+  photoUrls?: string[]
+  /** New files to upload (field name: photos). */
+  photos?: File[]
+}
+
+export function petSpeciesLabel(pet: Pick<Pet, 'species' | 'speciesNote'>) {
+  const note = String(pet.speciesNote || '').trim()
+  if (pet.species === '其他' && note) return `其他（${note}）`
+  return pet.species || '—'
+}
+
+export function petCoverUrl(pet: Pick<Pet, 'photoUrl' | 'photoUrls'>) {
+  if (Array.isArray(pet.photoUrls) && pet.photoUrls.length) return pet.photoUrls[0]
+  return pet.photoUrl || ''
+}
+
+export function petPhotoList(pet: Pick<Pet, 'photoUrl' | 'photoUrls'>) {
+  if (Array.isArray(pet.photoUrls) && pet.photoUrls.length) return pet.photoUrls
+  return pet.photoUrl ? [pet.photoUrl] : []
 }
 
 export type GetPetsResponse = {
@@ -272,9 +292,14 @@ function petFormData(payload: PetFields, id?: string) {
   if (id) body.set('id', id)
   body.set('name', payload.name)
   body.set('species', payload.species)
+  body.set('speciesNote', payload.species === '其他' ? payload.speciesNote || '' : '')
   body.set('birthday', payload.birthday)
-  body.set('isPublic', payload.isPublic ? 'true' : 'false')
-  if (payload.photo) body.set('photo', payload.photo)
+  if (payload.photoUrls) {
+    body.set('photoUrls', JSON.stringify(payload.photoUrls))
+  }
+  for (const file of payload.photos ?? []) {
+    body.append('photos', file)
+  }
   return body
 }
 
