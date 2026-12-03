@@ -66,12 +66,18 @@ export const Status = styled.p`
 `
 
 export const Scroll = styled.div`
+  width: 100%;
   max-width: 28rem;
+  min-width: 0;
   margin: 0 auto;
   padding: 1rem 1rem 6.5rem;
+  overflow-x: hidden;
 `
 
 export const Card = styled.section`
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   background: var(--dash-card);
   border: 1px solid var(--dash-card-border);
   border-radius: 1.5rem;

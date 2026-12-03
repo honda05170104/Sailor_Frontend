@@ -457,19 +457,28 @@ const FormCard = styled(Card)`
   display: flex;
   flex-direction: column;
   gap: 0.85rem;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   padding: 1rem;
+  overflow: hidden;
 `
 
 const PhotoSection = styled.div`
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 0.65rem;
+  min-width: 0;
+  max-width: 100%;
 `
 
 const PhotoGrid = styled.div`
   display: flex;
   flex-wrap: wrap;
   gap: 0.65rem;
+  min-width: 0;
+  max-width: 100%;
 `
 
 const PhotoItem = styled.div`
@@ -545,6 +554,9 @@ const Field = styled.label`
   display: flex;
   flex-direction: column;
   gap: 0.4rem;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
   color: #ffffff;
   font-size: 0.9rem;
   font-weight: 600;
@@ -552,6 +564,8 @@ const Field = styled.label`
   input,
   select {
     width: 100%;
+    max-width: 100%;
+    min-width: 0;
     min-height: 3rem;
     padding: 0 1rem;
     border: 1px solid rgba(255, 255, 255, 0.16);
@@ -561,6 +575,13 @@ const Field = styled.label`
     color-scheme: dark;
     font-size: 1rem;
     font-weight: 500;
+  }
+
+  /* iOS date control has a large intrinsic width and can blow out the card. */
+  input[type='date'] {
+    display: block;
+    appearance: none;
+    -webkit-appearance: none;
   }
 
   select {
@@ -590,6 +611,9 @@ const Actions = styled.div<{ $split?: boolean }>`
   display: grid;
   grid-template-columns: ${({ $split }) => ($split ? '1fr 1fr' : '1fr')};
   gap: 0.6rem;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
 `
 
 const Primary = styled.button`
