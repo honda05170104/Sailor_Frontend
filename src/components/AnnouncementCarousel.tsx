@@ -15,7 +15,7 @@ const ANNOUNCEMENTS: Announcement[] = [
   },
   {
     src: '/announcement/announcement-black-pet-birthday.jpg',
-    alt: '黑卡會員填寫我的寵物，每年寵物生日送一張優惠券',
+    alt: '黑卡會員填寫我的寵物，建檔滿一年後於寵物生日月送一張優惠券',
     href: '/pets',
   },
   {
