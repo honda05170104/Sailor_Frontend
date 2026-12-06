@@ -44,7 +44,7 @@ function formatVipExpiry(value?: string | null) {
 function resolveVipExpiry(user?: UserProfile | null) {
   const vip = user?.vip
   const baseTier =
-    vip?.slug === 'normal' || vip?.rank === 1 || vip?.name === '一般會員'
+    vip?.slug === 'normal' || vip?.rank === 1 || vip?.name === '船員卡'
   const forever =
     baseTier ||
     (user?.vipExpiresForever ?? user?.vipProgress?.vipExpiresForever)

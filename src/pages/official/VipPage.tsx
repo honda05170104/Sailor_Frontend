@@ -4,7 +4,7 @@ import PageLayout from '../../components/PageLayout'
 
 const TIERS = [
   {
-    name: '一般會員',
+    name: '船員卡',
     slug: 'normal',
     lines: [
       { tag: '升等', text: '單筆消費滿 2,888 元，或近一年累積消費滿 4,888 元，升為金卡' },
@@ -16,7 +16,7 @@ const TIERS = [
     slug: 'gold',
     lines: [
       { tag: '續會', text: '會籍期間消費滿 4,888 元，保留金卡' },
-      { tag: '降等', text: '會籍期間未滿 4,888 元，到期後退回一般會員' },
+      { tag: '降等', text: '會籍期間未滿 4,888 元，到期後退回船員卡' },
     ],
   },
   {
@@ -25,7 +25,7 @@ const TIERS = [
     lines: [
       { tag: '續會', text: '會籍期間消費滿 10,000 元，保留黑卡' },
       { tag: '降等', text: '會籍期間滿 4,888 元、未滿 10,000 元，改為金卡' },
-      { tag: '降等', text: '會籍期間未滿 4,888 元，到期後退回一般會員' },
+      { tag: '降等', text: '會籍期間未滿 4,888 元，到期後退回船員卡' },
     ],
   },
 ] as const

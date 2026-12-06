@@ -8,7 +8,7 @@ export function resolveVipTheme(
   const slug = vip?.slug?.trim().toLowerCase() ?? ''
   const name = vip?.name?.trim() ?? ''
 
-  if (slug === 'bronze' || name.includes('銅') || name.includes('一般')) {
+  if (slug === 'bronze' || slug === 'normal' || name.includes('銅') || name.includes('船員')) {
     return 'bronze'
   }
   if (
