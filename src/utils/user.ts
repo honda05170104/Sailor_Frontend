@@ -247,12 +247,16 @@ export async function loginWithLineApi(accessToken: string) {
   return data
 }
 
-export function getUserApi() {
-  return requestJson<GetUserResponse>(getEndpoint('/getUser'), {
+export async function getUserApi() {
+  const storeId = getRegisterStore()
+  const path = storeId != null ? `/getUser?storeId=${encodeURIComponent(String(storeId))}` : '/getUser'
+  const data = await requestJson<GetUserResponse>(getEndpoint(path), {
     method: 'GET',
     auth: true,
     errorMessage: '取得使用者資料失敗',
   })
+  if (storeId != null) clearRegisterStore()
+  return data
 }
 
 export async function updateUserApi(payload: UpdateUserPayload) {
