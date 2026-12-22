@@ -195,12 +195,14 @@ export type GetVipsResponse = {
 
 export type CouponStatus = 'available' | 'used' | 'expired' | string
 
+export type CouponType = 'amount' | 'percent' | 'function' | string
+
 export type Coupon = {
   id: string
   couponId?: string
   name: string
   description?: string
-  type: 'amount' | 'percent' | string
+  type: CouponType
   value: number
   minSpend?: number
   status: CouponStatus
